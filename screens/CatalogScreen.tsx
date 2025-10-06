@@ -5,6 +5,7 @@ import Header from 'components/ui/Header';
 import Button from '../components/ui/Button';
 import { galleryItems, designStyles, roomTypes } from '../data/mockData';
 import { FunnelIcon, MagnifyingGlassIcon, ShoppingCartIcon } from 'react-native-heroicons/outline';
+import iconSet from '@expo/vector-icons/build/Fontisto';
 
 export default function CatalogScreen({ navigation }: any) {
   const [selectedCategory, setSelectedCategory] = useState('all');

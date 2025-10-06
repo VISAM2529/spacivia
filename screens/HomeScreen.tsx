@@ -211,3 +211,171 @@ export default function HomeScreen({ navigation }: any) {
     </SafeAreaView>
   );
 }
+
+// import React, { useState } from "react";
+// import {
+//   View,
+//   Text,
+//   ScrollView,
+//   Image,
+//   TouchableOpacity,
+//   FlatList,
+//   StyleSheet,
+//   useColorScheme,
+// } from "react-native";
+// import SafeAreaView from "react-native-safe-area-view";
+// import Header from "components/ui/Header";
+// import { ChevronRightIcon, SparklesIcon, CameraIcon, HomeIcon, UserIcon, BeakerIcon } from "react-native-heroicons/solid";
+// import { LinearGradient } from "expo-linear-gradient";
+// // import { Colors } from "../constants/Colors"; // adjust path if needed
+// import { mockUser } from "../data/mockData";
+// import { Colors } from "react-native/Libraries/NewAppScreen";
+
+// const CATEGORIES = ["All", "Modern", "Minimalist", "Classic"];
+
+// const GALLERY = [
+//   { id: "1", category: "Modern", uri: "https://picsum.photos/400/300?random=1" },
+//   { id: "2", category: "Minimalist", uri: "https://picsum.photos/400/300?random=2" },
+//   { id: "3", category: "Classic", uri: "https://picsum.photos/400/300?random=3" },
+//   { id: "4", category: "Modern", uri: "https://picsum.photos/400/300?random=4" },
+//   { id: "5", category: "Minimalist", uri: "https://picsum.photos/400/300?random=5" },
+// ];
+
+// export default function HomeScreen({ navigation }: any) {
+//   const [selected, setSelected] = useState<string>("All");
+//   const colorScheme = useColorScheme();
+//   const theme = Colors ? Colors[colorScheme ?? "light"] : { background: "#fff", text: "#111", icon: "#9ca3af" };
+
+//   const filteredData = selected === "All" ? GALLERY : GALLERY.filter((i) => i.category === selected);
+
+//   return (
+//     <SafeAreaView style={{ flex: 1, backgroundColor: "#ffffff" }} forceInset={{ top: "always" }}>
+//       <Header />
+
+//       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
+//         {/* Hero */}
+//         <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 20, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: "#f3f4f6" }}>
+//           <View style={{ marginBottom: 16 }}>
+//             <Text style={{ fontSize: 22, fontWeight: "600", color: "#111", marginBottom: 6 }}>
+//               Good morning, {mockUser.name.split(" ")[0]}
+//             </Text>
+//             <Text style={{ color: "#6b7280", fontSize: 14 }}>Design your perfect space with AI assistance</Text>
+//           </View>
+
+//           <View style={{ flexDirection: "row", gap: 12 }}>
+//             <TouchableOpacity onPress={() => navigation.navigate("Quiz")} activeOpacity={0.8} style={{ flex: 1, backgroundColor: "#a87f5a", paddingVertical: 14, borderRadius: 14, alignItems: "center", justifyContent: "center" }}>
+//               <View style={{ flexDirection: "row", alignItems: "center" }}>
+//                 <SparklesIcon size={18} color="white" />
+//                 <Text style={{ color: "#fff", fontWeight: "500", marginLeft: 8 }}>Style Quiz</Text>
+//               </View>
+//             </TouchableOpacity>
+
+//             <TouchableOpacity onPress={() => navigation.navigate("Gallery")} activeOpacity={0.8} style={{ flex: 1, backgroundColor: "#f8fafc", borderWidth: 1, borderColor: "#e5e7eb", paddingVertical: 14, borderRadius: 14, alignItems: "center", justifyContent: "center" }}>
+//               <View style={{ flexDirection: "row", alignItems: "center" }}>
+//                 <CameraIcon size={18} color="#6b7280" />
+//                 <Text style={{ color: "#374151", fontWeight: "500", marginLeft: 8 }}>Gallery</Text>
+//               </View>
+//             </TouchableOpacity>
+//           </View>
+//         </View>
+
+//         {/* Quick Access */}
+//         <View style={{ paddingHorizontal: 24, paddingVertical: 20, backgroundColor: "#fff" }}>
+//           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+//             <Text style={{ fontSize: 16, fontWeight: "600", color: "#111" }}>Quick Access</Text>
+//             <TouchableOpacity style={{ flexDirection: "row", alignItems: "center" }}>
+//               <Text style={{ color: "#a87f5a", fontSize: 13, fontWeight: "500" }}>View all</Text>
+//               <ChevronRightIcon size={14} color="#a87f5a" />
+//             </TouchableOpacity>
+//           </View>
+
+//           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+//             {[
+//               { icon: SparklesIcon, label: "AI Design", bgColor: "#fef7f0" },
+//               { icon: HomeIcon, label: "Projects", bgColor: "#f0f9ff" },
+//               { icon: UserIcon, label: "Consult", bgColor: "#f0fdf4" },
+//               { icon: BeakerIcon, label: "AR View", bgColor: "#fffbeb" },
+//             ].map((item, idx) => (
+//               <TouchableOpacity key={idx} activeOpacity={0.75} style={{ alignItems: "center", flex: 1 }}>
+//                 <View style={{ width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center", marginBottom: 10, borderWidth: 1, borderColor: "#f3f4f6", backgroundColor: item.bgColor }}>
+//                   <item.icon size={22} color="#6b7280" />
+//                 </View>
+//                 <Text style={{ fontSize: 12, fontWeight: "600", color: "#374151", textAlign: "center" }}>{item.label}</Text>
+//               </TouchableOpacity>
+//             ))}
+//           </View>
+//         </View>
+
+//         {/* Design Inspiration (new) */}
+//         <View style={{ paddingHorizontal: 20, paddingTop: 20, backgroundColor: "#fff" }}>
+//           <Text style={{ fontSize: 22, fontWeight: "700", marginBottom: 12 }}>✨ Design Inspiration</Text>
+
+//           <View style={styles.filterRow}>
+//             {CATEGORIES.map((cat) => (
+//               <TouchableOpacity
+//                 key={cat}
+//                 onPress={() => setSelected(cat)}
+//                 style={[
+//                   styles.filterButton,
+//                   {
+//                     borderColor: theme.icon ?? "#e5e7eb",
+//                     backgroundColor: selected === cat ? "#00F2FE" : theme.background,
+//                   },
+//                 ]}
+//               >
+//                 <Text style={[styles.filterText, { color: selected === cat ? theme.background : theme.text }]}>{cat}</Text>
+//               </TouchableOpacity>
+//             ))}
+//           </View>
+
+//           <FlatList
+//             data={filteredData}
+//             keyExtractor={(item) => item.id}
+//             numColumns={2}
+//             renderItem={({ item }) => (
+//               <View style={styles.card}>
+//                 <Image source={{ uri: item.uri }} style={styles.image} />
+//                 <Text style={[styles.caption, { color: theme.text }]}>{item.category}</Text>
+//               </View>
+//             )}
+//             scrollEnabled={false} // allow parent ScrollView to handle scrolling
+//           />
+
+//           <LinearGradient colors={["#4FACFE", "#00F2FE"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.nextBtn}>
+//             <TouchableOpacity onPress={() => navigation.navigate("Catalog")} style={styles.nextBtnInner}>
+//               <Text style={styles.nextBtnText}>Next</Text>
+//             </TouchableOpacity>
+//           </LinearGradient>
+//         </View>
+//       </ScrollView>
+//     </SafeAreaView>
+//   );
+// }
+
+// const styles = StyleSheet.create({
+//   filterRow: { flexDirection: "row", marginBottom: 16, flexWrap: "wrap", paddingTop: 4 },
+//   filterButton: {
+//     paddingVertical: 6,
+//     paddingHorizontal: 12,
+//     borderRadius: 20,
+//     borderWidth: 1,
+//     marginRight: 8,
+//     marginBottom: 8,
+//   },
+//   filterText: { fontSize: 14 },
+//   card: { flex: 1, margin: 6, borderRadius: 10, overflow: "hidden" },
+//   image: { width: "100%", height: 150, borderRadius: 10 },
+//   caption: { textAlign: "center", marginTop: 6, fontSize: 14 },
+//   nextBtn: {
+//     borderRadius: 12,
+//     marginTop: 20,
+//     overflow: "hidden",
+//     shadowColor: "#000",
+//     shadowOpacity: 0.15,
+//     shadowOffset: { width: 0, height: 3 },
+//     shadowRadius: 6,
+//     elevation: 4,
+//   },
+//   nextBtnInner: { paddingVertical: 14, alignItems: "center" },
+//   nextBtnText: { color: "#fff", fontSize: 16, fontWeight: "600" },
+// });
